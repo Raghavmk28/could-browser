@@ -1,9 +1,7 @@
 {
   "name": "Cloud Browser",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
-  "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postStartCommand": "docker rm -f chromium >/dev/null 2>&1; docker run -d --name chromium --shm-size=1gb -e PUID=1000 -e PGID=1000 -e TZ=America/Los_Angeles -p 3000:3000 -v /workspaces/.chromium-config:/config lscr.io/linuxserver/chromium:latest",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postStartCommand": "bash -c 'until docker info >/dev/null 2>&1; do sleep 2; done; docker start chromium >/dev/null 2>&1 || docker run -d --name chromium --shm-size=1gb -e PUID=1000 -e PGID=1000 -e TZ=America/Los_Angeles -p 3000:3000 -v /workspaces/.chromium-config:/config lscr.io/linuxserver/chromium:latest'",
   "forwardPorts": [3000],
   "portsAttributes": { "3000": { "label": "Cloud Browser", "onAutoForward": "openBrowser" } }
 }
